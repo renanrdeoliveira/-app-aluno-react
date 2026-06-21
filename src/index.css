@@ -1,0 +1,261 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #14161a;
+  color: #f1f1f1;
+}
+
+a {
+  color: #8ab4f8;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ===== TELAS DE AUTENTICAÇÃO (Login, Cadastro, Recuperar/Nova senha) ===== */
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.container aside {
+  flex: 1;
+  background-color: #1f2229;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.container aside p {
+  font-size: 1.4rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: #d4d4d4;
+}
+
+.container aside p span {
+  display: block;
+  margin-top: 16px;
+  font-size: 1rem;
+  font-style: normal;
+  color: #8ab4f8;
+}
+
+.container main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.cadastro {
+  width: 100%;
+  max-width: 400px;
+}
+
+.cadastro h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.cadastro > p {
+  color: #b0b0b0;
+  margin-bottom: 24px;
+}
+
+.campo {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.campo label {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: #d4d4d4;
+}
+
+.campo input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #3a3d44;
+  background-color: #21242b;
+  color: #f1f1f1;
+  font-size: 1rem;
+}
+
+.campo input:focus {
+  outline: none;
+  border-color: #8ab4f8;
+}
+
+.campo .erro {
+  color: #f28b82;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+.botao {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  background-color: #8ab4f8;
+  color: #14161a;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.botao:hover {
+  background-color: #6f9eea;
+}
+
+.registro {
+  margin-top: 20px;
+  text-align: center;
+  color: #b0b0b0;
+}
+
+/* ===== ÁREA INTERNA (Dashboard, Disciplinas, Perfil, TutorIA) ===== */
+
+.app-interno {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background-color: #1f2229;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-usuario {
+  margin-bottom: 32px;
+}
+
+.sidebar-usuario p {
+  color: #b0b0b0;
+  font-size: 0.9rem;
+}
+
+.sidebar-usuario strong {
+  font-size: 1.2rem;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar nav a {
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: #f1f1f1;
+}
+
+.sidebar nav a:hover {
+  background-color: #2a2d35;
+  text-decoration: none;
+}
+
+.sidebar nav a.ativo {
+  background-color: #8ab4f8;
+  color: #14161a;
+  font-weight: bold;
+}
+
+.conteudo {
+  flex: 1;
+  padding: 40px;
+}
+
+.conteudo h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.conteudo > p {
+  color: #b0b0b0;
+  margin-bottom: 24px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background-color: #1f2229;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: #d4d4d4;
+}
+
+.card .erro {
+  color: #f28b82;
+}
+
+/* ===== RESPONSIVIDADE MOBILE ===== */
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .container aside {
+    padding: 24px;
+  }
+
+  .container aside p {
+    font-size: 1.1rem;
+  }
+
+  .app-interno {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .sidebar-usuario {
+    margin-bottom: 0;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .conteudo {
+    padding: 20px;
+  }
+}
