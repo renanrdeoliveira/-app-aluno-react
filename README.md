@@ -1,54 +1,48 @@
 # App Aluno - React
 
-Portabilidade da aplicação App Aluno (originalmente em HTML/CSS/JS) para React, desenvolvida como Projeto Final (N3) da disciplina de Front-end.
+Trabalho final (N3) da disciplina de Front-end. A ideia foi pegar o App Aluno que a gente desenvolveu em HTML/CSS/JS nas aulas de Fundamentos e refazer ele em React, usando os conceitos das aulas de Frameworks e Bibliotecas (componentes, hooks, rotas, Context API e consumo de API).
 
-## Tecnologias utilizadas
+## O que tem no projeto
+
+- Login, cadastro (em duas etapas), recuperar senha e nova senha
+- Depois do login, dá pra navegar entre Dashboard, Disciplinas, Perfil e TutorIA sem recarregar a página
+- O nome do usuário fica disponível em várias telas através do Context, sem precisar passar como prop em cada componente
+- A tela de Disciplinas separa as matérias em curso das do próximo semestre
+- A TutorIA busca dados reais da API do GitHub (dá pra digitar qualquer usuário e buscar), mostrando os estados de carregando, erro e dados
+- Layout responsivo, funciona em desktop e mobile
+
+## Tecnologias
 
 - React + Vite
-- React Router DOM (roteamento entre telas)
-- Context API (compartilhamento de dados do usuário)
-- Fetch API (consumo da API pública do GitHub)
-- CSS puro (responsivo para desktop e mobile)
+- React Router (react-router-dom)
+- Context API
+- Fetch API
+- CSS
 
-## Funcionalidades
+## Rodando o projeto
 
-- Fluxo de autenticação completo: Login, Cadastro (passo 1 e 2), Recuperar senha e Nova senha
-- Navegação entre telas via rotas (SPA), sem recarregar a página
-- Dashboard com saudação e informações do usuário logado
-- Disciplinas: lista de disciplinas renderizada a partir de uma coleção de dados
-- Perfil: exibição dos dados do usuário
-- TutorIA: consumo de dados de uma API externa (GitHub API), com tratamento dos estados de carregamento, erro e dados
-- Formulários controlados com validação simples e exibição de mensagens de erro
-- Menu de navegação com indicação visual da rota ativa
-
-## Como instalar e executar o projeto
-
-1. Clone o repositório:
-
+1- Clonar o repositório:
 ```
-git clone <URL_DO_REPOSITORIO>
+git clone https://github.com/renanrdeoliveira/-app-aluno-react.git
 ```
 
-2. Acesse a pasta do projeto:
-
+2- Entrar na pasta:
 ```
-cd app-aluno-react
+cd -app-aluno-react
 ```
 
-3. Instale as dependências:
-
+3- Instalar as dependências:
 ```
 npm install
 ```
 
-4. Execute o projeto em modo de desenvolvimento:
-
+4- Rodar:
 ```
 npm run dev
 ```
 
-5. Acesse no navegador o endereço exibido no terminal (geralmente `http://localhost:5173`)
+5- Depois disso abre o link que aparece no terminal (geralmente http://localhost:5173).
 
 ## Autores
 
-- Renan da Rosa de Oliveira e Luiz Gustavo Olivo.
+Renan da Rosa de Oliveira e Luiz Gustavo Olivo.

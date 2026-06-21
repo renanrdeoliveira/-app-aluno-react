@@ -259,3 +259,307 @@ a:hover {
     padding: 20px;
   }
 }
+
+/* ===== DASHBOARD: cards de progresso e métricas ===== */
+
+.tag {
+  display: inline-block;
+  background-color: #2a2d35;
+  color: #8ab4f8;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.lista-progresso {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card-progresso {
+  background-color: #1f2229;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.card-progresso-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.card-progresso h2 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.card-progresso p {
+  color: #b0b0b0;
+  font-size: 0.9rem;
+}
+
+.botao-secundario {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  background-color: #2a2d35;
+  color: #8ab4f8;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.botao-secundario:hover {
+  background-color: #343740;
+}
+
+.barra-progresso {
+  width: 100%;
+  height: 8px;
+  background-color: #2a2d35;
+  border-radius: 4px;
+  margin-top: 16px;
+  overflow: hidden;
+}
+
+.barra-progresso-preenchida {
+  height: 100%;
+  background-color: #8ab4f8;
+  border-radius: 4px;
+}
+
+.progresso-texto {
+  display: block;
+  text-align: right;
+  font-size: 0.8rem;
+  color: #b0b0b0;
+  margin-top: 6px;
+}
+
+.card-numero {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #8ab4f8;
+  margin: 6px 0;
+}
+
+/* ===== DISCIPLINAS: status e progresso ===== */
+
+.card-disciplina-topo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.card-disciplina-topo h2 {
+  margin-bottom: 0;
+}
+
+.status {
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+.status-ativo {
+  background-color: #1e3a2a;
+  color: #6fcf97;
+}
+
+.status-inativo {
+  background-color: #2a2d35;
+  color: #b0b0b0;
+}
+
+.progresso-linha {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #b0b0b0;
+  margin-top: 16px;
+}
+
+.card-disciplina .barra-progresso {
+  margin-top: 6px;
+  margin-bottom: 16px;
+}
+
+.card-disciplina .botao {
+  margin-top: 0;
+}
+
+/* ===== PERFIL: cabeçalho, abas e tabela de dados ===== */
+
+.perfil-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #2e7d4f;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.perfil-cabecalho h1 {
+  font-size: 1.4rem;
+  margin-bottom: 2px;
+}
+
+.perfil-cabecalho p {
+  color: #b0b0b0;
+  font-size: 0.9rem;
+}
+
+.abas {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid #2a2d35;
+  margin-bottom: 20px;
+}
+
+.aba {
+  background: none;
+  border: none;
+  color: #b0b0b0;
+  padding: 10px 0;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.aba.ativa {
+  color: #8ab4f8;
+  border-bottom: 2px solid #8ab4f8;
+  font-weight: bold;
+}
+
+.tabela-dados {
+  background-color: #1f2229;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.linha-dado {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #2a2d35;
+}
+
+.linha-dado:last-child {
+  border-bottom: none;
+}
+
+.linha-dado span {
+  color: #b0b0b0;
+}
+
+/* ===== TUTORIA: formato de chat ===== */
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mensagem {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.avatar-pequeno {
+  width: 36px;
+  height: 36px;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.avatar-ia {
+  background-color: #8ab4f8;
+  color: #14161a;
+}
+
+.balao {
+  background-color: #1f2229;
+  border-radius: 10px;
+  padding: 14px 16px;
+  max-width: 600px;
+}
+
+.balao strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: #8ab4f8;
+}
+
+.balao p {
+  color: #f1f1f1;
+  line-height: 1.5;
+}
+
+.balao .erro {
+  color: #f28b82;
+}
+
+/* ===== TUTORIA: formulário de busca ===== */
+
+.form-tutoria {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 24px;
+  max-width: 500px;
+}
+
+.form-tutoria .campo {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.form-tutoria .botao {
+  width: auto;
+  padding: 10px 20px;
+  margin-top: 0;
+}
+
+/* ===== TUTORIA: detalhes da resposta da API ===== */
+
+.resposta-tutoria p {
+  margin-bottom: 10px;
+}
+
+.lista-info-github {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #d4d4d4;
+}
+
+.lista-info-github strong {
+  color: #f1f1f1;
+}
