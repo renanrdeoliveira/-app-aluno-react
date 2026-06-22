@@ -59,12 +59,8 @@ function PerfilPage() {
               <strong>{usuario?.email}</strong>
             </div>
             <div className="linha-dado">
-              <span>Matrícula / CPF</span>
-              <strong>***.***.***-89</strong>
-            </div>
-            <div className="linha-dado">
               <span>Número de Telefone</span>
-              <strong>Não fornecido</strong>
+              <strong>{usuario?.telefone}</strong>
             </div>
           </div>
         )}

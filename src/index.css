@@ -563,3 +563,30 @@ a:hover {
 .lista-info-github strong {
   color: #f1f1f1;
 }
+
+/* ===== SIDEBAR: botão Sair ===== */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar nav {
+  flex: 1;
+}
+
+.botao-sair {
+  margin-top: 20px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #3a3d44;
+  background-color: transparent;
+  color: #f28b82;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: left;
+}
+
+.botao-sair:hover {
+  background-color: #2a2d35;
+}

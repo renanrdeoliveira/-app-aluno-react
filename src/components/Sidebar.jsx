@@ -1,8 +1,14 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useUsuario } from "../context/UsuarioContext";
 
 function Sidebar() {
-  const { usuario } = useUsuario();
+  const { usuario, logout } = useUsuario();
+  const navigate = useNavigate();
+
+  function handleSair() {
+    logout();
+    navigate("/");
+  }
 
   return (
     <aside className="sidebar">
@@ -25,6 +31,10 @@ function Sidebar() {
           TutorIA
         </NavLink>
       </nav>
+
+      <button className="botao-sair" onClick={handleSair}>
+        Sair
+      </button>
     </aside>
   );
 }

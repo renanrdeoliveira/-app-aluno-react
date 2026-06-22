@@ -1,30 +1,43 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useUsuario } from "../context/UsuarioContext";
 import InputField from "../components/InputField";
 import Button from "../components/Button";
 
 function CadastroDadosPage() {
+  const navigate = useNavigate();
+  const { cadastrar } = useUsuario();
+
   const [nome, setNome] = useState("");
   const [telefone, setTelefone] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
-  const navigate = useNavigate();
 
   function handleSubmit(e) {
     e.preventDefault();
 
-    if (!nome || !telefone || !email || !senha) {
-      setErro("Preencha todos os campos para finalizar o cadastro.");
+    if (!nome || !email || !senha) {
+      setErro("Nome, e-mail e senha são obrigatórios.");
       return;
     }
 
-    if (!email.includes("@")) {
-      setErro("Informe um e-mail válido.");
+   const emailValido = email.includes("@") && (email.endsWith(".com") || email.endsWith(".com.br"));
+
+    if (!emailValido) {
+      setErro("Informe um e-mail válido (ex: nome@email.com).");
       return;
     }
 
     setErro("");
+
+    cadastrar({
+      nome,
+      telefone: telefone || "Não fornecido",
+      email,
+      senha,
+    });
+
     navigate("/");
   }
 
@@ -51,7 +64,7 @@ function CadastroDadosPage() {
               onChange={(e) => setNome(e.target.value)}
             />
             <InputField
-              label="Telefone"
+              label="Telefone (opcional)"
               id="telefone"
               name="telefone"
               placeholder="(99) 99999-9999"

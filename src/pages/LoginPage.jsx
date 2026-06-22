@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useUsuario } from "../context/UsuarioContext";
 import InputField from "../components/InputField";
 import Button from "../components/Button";
 
 function LoginPage() {
   const navigate = useNavigate();
+  const { login } = useUsuario();
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
@@ -14,6 +16,20 @@ function LoginPage() {
 
     if (!email || !senha) {
       setErro("Preencha e-mail e senha para continuar.");
+      return;
+    }
+
+    const emailValido = email.includes("@") && (email.endsWith(".com") || email.endsWith(".com.br"));
+
+    if (!emailValido) {
+      setErro("Informe um e-mail válido (ex: nome@email.com).");
+      return;
+    }
+
+    const resultado = login(email, senha);
+
+    if (!resultado.sucesso) {
+      setErro(resultado.mensagem);
       return;
     }
 

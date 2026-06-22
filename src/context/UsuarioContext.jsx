@@ -3,13 +3,24 @@ import { createContext, useContext, useState } from "react";
 const UsuarioContext = createContext();
 
 export function UsuarioProvider({ children }) {
-  const [usuario, setUsuario] = useState({
-    nome: "Aluno Teste",
-    email: "aluno@email.com",
-  });
+  const [usuariosCadastrados, setUsuariosCadastrados] = useState([]);
+  const [usuario, setUsuario] = useState(null);
 
-  function login(dadosUsuario) {
-    setUsuario(dadosUsuario);
+  function cadastrar(novoUsuario) {
+    setUsuariosCadastrados((listaAtual) => [...listaAtual, novoUsuario]);
+  }
+
+  function login(email, senha) {
+    const encontrado = usuariosCadastrados.find(
+      (u) => u.email === email && u.senha === senha
+    );
+
+    if (!encontrado) {
+      return { sucesso: false, mensagem: "E-mail ou senha incorretos. Verifique seus dados ou cadastre-se." };
+    }
+
+    setUsuario(encontrado);
+    return { sucesso: true };
   }
 
   function logout() {
@@ -17,7 +28,7 @@ export function UsuarioProvider({ children }) {
   }
 
   return (
-    <UsuarioContext.Provider value={{ usuario, login, logout }}>
+    <UsuarioContext.Provider value={{ usuario, cadastrar, login, logout }}>
       {children}
     </UsuarioContext.Provider>
   );

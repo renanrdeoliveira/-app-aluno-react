@@ -15,6 +15,13 @@ function RecuperarSenhaPage() {
       return;
     }
 
+    const emailValido = email.includes("@") && (email.endsWith(".com") || email.endsWith(".com.br"));
+
+    if (!emailValido) {
+      setErro("Informe um e-mail válido (ex: nome@email.com).");
+      return;
+    }
+
     setErro("");
     setEnviado(true);
   }
